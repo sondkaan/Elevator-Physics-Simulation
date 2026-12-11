@@ -1,23 +1,23 @@
-# Asansör Fiziği Simülasyonu
+# Asansör Fizik Simülasyonu
 
-Java kullanılarak geliştirilen bu proje, Dünya üzerindeki yerçekimi değişimini ve ivmeli asansör hareketinin cisimlerin görünen ağırlığı üzerindeki etkisini görselleştiren etkileşimli bir fizik simülasyonudur.
+Java ile geliştirilen, Dünya üzerindeki yerçekimi değişimlerini ve ivmeli asansör hareketinin fiziksel etkilerini görselleştiren etkileşimli bir fizik simülasyonu.
 
 ## Proje Hakkında
 
-Projenin temel amacı, fizik derslerinde öğrenilen yerçekimi, ivme ve ağırlık kavramlarını görsel ve etkileşimli bir ortamda incelemektir.
+Bu projenin amacı, fizik derslerinde öğrenilen yerçekimi, ivme, kuvvet ve görünür ağırlık kavramlarını görsel ve etkileşimli bir ortamda incelemektir.
 
-Kullanıcı, 3D Dünya haritası üzerinden farklı coğrafi konumları seçebilir ve bu konumlardaki yerçekimi değerlerini gözlemleyebilir. Ayrıca asansörün hareketini ve ivmesini değiştirerek kabin içerisindeki cismin görünen ağırlığının nasıl etkilendiğini inceleyebilir.
+Uygulama içerisinde kullanıcı, 3D Dünya haritası üzerinden farklı coğrafi konumları seçerek yerçekimi ivmesindeki değişimleri gözlemleyebilir. Ayrıca asansörün ivmesini ve hareket durumunu değiştirerek kabin içerisindeki bir cismin yaylı terazide göstereceği ağırlığın nasıl etkilendiğini inceleyebilir.
 
 ## Özellikler
 
-- **3D Dünya Haritası:** Dünya küresi üzerinde farklı konumları seçebilme ve haritayı döndürebilme.
-- **Uydu Görüntüleri:** Dünya yüzeyini gerçek uydu görüntüleriyle inceleyebilme.
-- **Yerçekimi Hesaplaması:** Seçilen coğrafi konuma göre yerçekimi değerini hesaplama.
-- **Asansör Simülasyonu:** Yukarı, aşağı ve sabit hareket durumlarını inceleme.
+- **3D Dünya Haritası:** Dünya küresi üzerinde farklı konumları seçme ve haritayı döndürme.
+- **Uydu Görüntüleri:** Dünya yüzeyini gerçek uydu görüntüleri üzerinden inceleme.
+- **Yerçekimi Hesaplama:** Seçilen coğrafi konuma göre yerçekimi ivmesini hesaplama.
+- **Asansör Simülasyonu:** Asansörün yukarı, aşağı ve sabit hareket durumlarını gözlemleme.
 - **İvme Kontrolü:** Asansörün ivmesini kullanıcı tarafından değiştirebilme.
-- **Yaylı Terazi:** Asansör ivmesine bağlı olarak cismin görünen ağırlığındaki değişimi gözlemleme.
-- **Mekanik Görselleştirme:** Kabin, karşı ağırlık, motor, makara, halat ve ray sistemini inceleme.
-- **Anlık Ölçümler:** Yerçekimi, kuvvet, hız ve ivme değerlerini takip edebilme.
+- **Yaylı Terazi:** Asansörün ivmesine bağlı olarak cismin görünen ağırlığındaki değişimi inceleme.
+- **Mekanik Görselleştirme:** Asansör kabini ve mekanik sistemin hareketini görsel olarak takip etme.
+- **Anlık Ölçümler:** Yerçekimi, kuvvet, hız ve ivme değerlerini gerçek zamanlı görüntüleme.
 
 ## Kullanılan Teknolojiler
 
@@ -28,37 +28,64 @@ Kullanıcı, 3D Dünya haritası üzerinden farklı coğrafi konumları seçebil
 
 ## Fiziksel Temel
 
-Asansör içerisinde bulunan bir cismin yaylı terazide gösterdiği değer, asansörün ivmesine bağlıdır. Burada önemli olan asansörün hareket yönü değil, ivmenin yönüdür.
+### 1. Asansörde Görünen Ağırlık
 
-Yukarı yönü pozitif kabul ettiğimizde genel formül:
+Asansör içerisindeki bir cismin yaylı terazide gösterdiği değer, cismin kütlesine, yerçekimi ivmesine ve asansörün ivmesine bağlıdır.
+
+Yukarı yönü pozitif kabul edersek:
+
+**Yukarı yönlü ivme:**
 
 \[
 T=m(g+a)
 \]
 
-Asansörün ivme durumlarına göre:
+**Aşağı yönlü ivme:**
 
-- **Yukarı yönlü ivmelenme:** \(T=m(g+a)\)
-- **Aşağı yönlü ivmelenme:** \(T=m(g-a)\)
-- **Sabit hızla hareket veya durma:** \(T=mg\)
-- **Serbest düşme:** \(T=0\)
+\[
+T=m(g-a)
+\]
 
-**Formülde kullanılan değişkenler:**
+**Sabit hızla hareket veya durma:**
 
-- \(T\): Yaylı terazinin gösterdiği kuvvet (Newton)
-- \(m\): Cismin kütlesi (kilogram)
-- \(g\): Yerçekimi ivmesi (m/s²)
-- \(a\): Asansörün ivmesi (m/s²)
+\[
+T=mg
+\]
 
-Asansör yukarı yönde ivmelendiğinde cismin görünen ağırlığı artar. Aşağı yönde ivmelendiğinde ise azalır. Sabit hızla hareket ettiğinde veya durduğunda görünen ağırlık normal ağırlığına eşit olur.
+**Serbest düşme:**
 
-## Çalıştırma
+\[
+T=0
+\]
 
-1. Projeyi GitHub üzerinden bilgisayarınıza indirin.
+Burada önemli olan asansörün hareket yönü değil, ivmesinin yönüdür. Örneğin aşağı doğru hareket eden ancak yavaşlayan bir asansörün ivmesi yukarı yönlüdür.
+
+### 2. Kullanılan Fiziksel Büyüklükler
+
+- **T:** Yaylı terazinin gösterdiği kuvvet (Newton).
+- **m:** Cismin kütlesi (kilogram).
+- **g:** Yerçekimi ivmesi (m/s²).
+- **a:** Asansörün ivmesi (m/s²).
+
+Görünen ağırlık, cismin üzerine etki eden destek kuvvetidir. Bu nedenle yaylı terazinin gösterdiği değer Newton cinsinden ifade edilir.
+
+### 3. Dünya Üzerinde Yerçekimi
+
+Yerçekimi ivmesi Dünya'nın her noktasında aynı değildir. Dünya'nın dönmesi ve kutuplardan basık, ekvatordan şişkin geometriye sahip olması nedeniyle yerçekimi ivmesi enleme bağlı olarak değişir.
+
+Genel olarak kutuplarda yerçekimi ivmesi ekvatora göre daha büyüktür.
+
+Bu nedenle aynı kütleye sahip bir cismin ağırlığı, bulunduğu coğrafi konuma göre küçük farklılıklar gösterebilir.
+
+## Kurulum ve Çalıştırma
+
+1. Bu GitHub deposunu bilgisayarınıza indirin.
 2. Bilgisayarınızda Java JDK kurulu olduğundan emin olun.
-3. Projeyi Eclipse gibi bir Java IDE'sinde açın.
-4. Gerekli paket ve sınıf düzenini koruyarak ana Java sınıfını çalıştırın.
-5. Uydu görüntülerinin yüklenmesi için internet bağlantısı sağlayın.
+3. Proje dosyasını Eclipse gibi bir Java IDE'si ile açın.
+4. Gerekli kaynak dosyasını bulun.
+5. Ana sınıfı çalıştırarak simülasyonu başlatın.
+
+**Not:** Gerçek uydu görüntülerinin yüklenebilmesi için internet bağlantısı gereklidir. İnternet bağlantısı olmadığında uygulama, mevcut çevrimdışı harita görüntüsünü kullanabilir.
 
 ## Geliştirici
 
@@ -66,6 +93,8 @@ Asansör yukarı yönde ivmelendiğinde cismin görünen ağırlığı artar. A�
 
 Bilişim Sistemleri Mühendisliği Öğrencisi
 
+Bu proje, Java programlama ve fizik bilgilerini uygulamaya aktarmak amacıyla geliştirilmiştir.
+
 ---
 
-Bu proje, Java programlama ve fizik konularında öğrendiklerimi uygulamaya dökmek ve etkileşimli bir simülasyon geliştirmek amacıyla hazırlanmıştır.
+*Eğitim ve fiziksel kavramların görselleştirilmesi amacıyla geliştirilmiştir.*
