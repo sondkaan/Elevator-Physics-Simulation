@@ -1,4 +1,5 @@
 # Asansör Fizik Simülasyonu
+![Asansör Fizik Simülasyonu](asansor-simulasyonu.png)
 
 Java ile geliştirilen, Dünya üzerindeki yerçekimi değişimlerini ve ivmeli asansör hareketinin fiziksel etkilerini görselleştiren etkileşimli bir fizik simülasyonu.
 
