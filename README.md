@@ -1,5 +1,4 @@
 # Asansör Fizik Simülasyonu
-# Asansör Fizik Simülasyonu
 
 ![Asansör Fizik Simülasyonu](asansor-simulasyonu.png)
 
