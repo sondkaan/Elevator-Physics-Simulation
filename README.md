@@ -84,7 +84,7 @@ Bu nedenle aynı kütleye sahip bir cismin ağırlığı, bulunduğu coğrafi ko
 1. Bu GitHub deposunu bilgisayarınıza indirin.
 2. Bilgisayarınızda Java JDK kurulu olduğundan emin olun.
 3. Proje dosyasını Eclipse gibi bir Java IDE'si ile açın.
-4. Gerekli kaynak dosyasını bulun.
+4. ElevatorFishSimulation.java dosyasını bulun.
 5. Ana sınıfı çalıştırarak simülasyonu başlatın.
 
 **Not:** Gerçek uydu görüntülerinin yüklenebilmesi için internet bağlantısı gereklidir. İnternet bağlantısı olmadığında uygulama, mevcut çevrimdışı harita görüntüsünü kullanabilir.
